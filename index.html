@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shonaaa ❤️</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top,#6c163d,#190817 75%);
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+main {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+.card {
+  max-width: 520px;
+  width: 100%;
+  padding: 35px 22px;
+  background: #ffffff12;
+  border: 1px solid #ffffff35;
+  border-radius: 25px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 50px #ff397755;
+}
+h1 { color: #ff9fc7; font-size: 38px; }
+p { font-size: 18px; line-height: 1.7; }
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 15px 25px;
+  background: linear-gradient(45deg,#ff4081,#ff86ae);
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+  margin: 12px;
+  box-shadow: 0 0 20px #ff408188;
+}
+button:hover { transform: scale(1.05); }
+#letter { display:none; animation: appear 1s ease; }
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #ff78ac;
+  pointer-events: none;
+  animation: float 7s linear forwards;
+}
+@keyframes float {
+  to { transform: translateY(-110vh) rotate(360deg); opacity:0; }
+}
+@keyframes appear {
+  from { opacity:0; transform:scale(.8); }
+  to { opacity:1; transform:scale(1); }
+}
+#fireworks {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:3;
+}
+</style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<main>
+<div class="card">
+  <div style="font-size:55px">💗</div>
+  <h1>Hey Shonaaa...</h1>
+  <p>I have a little surprise for you.</p>
+  <p>Before this new year begins, there's something I want you to know...</p>
+  <button onclick="openLetter()">Open your surprise 💌</button>
+
+  <div id="letter">
+    <h1>Happy New Year 2027! 🎆</h1>
+    <div style="font-size:45px">❤️🥹❤️</div>
+
+    <p>
+      My dearest Shonaaa,
+      <br><br>
+      Another year begins, and honestly, one of my
+      biggest wishes is to keep making beautiful
+      memories with you.
+      <br><br>
+      Thank you for being you, for bringing smiles
+      into my life, and for making ordinary moments
+      feel special.
+      <br><br>
+      I hope this year brings you endless happiness,
+      beautiful surprises, success and everything
+      your heart wishes for.
+      <br><br>
+      No matter what this new year brings,
+      I hope we keep choosing each other,
+      laughing together and growing together.
+      <br><br>
+      You are my favourite person. ❤️
+    </p>
+
+    <h1>I LOVE YOU SHONAAA ❤️</h1>
+    <p>Forever yours,<br><b>Ayush 💗</b></p>
+    <div style="font-size:35px">😘💋🫶</div>
+  </div>
+</div>
+</main>
+
+<script>
+function openLetter() {
+  document.getElementById("letter").style.display = "block";
+  launchFireworks();
+  heartRain();
+}
+
+function heartRain() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["❤️","💗","💕","💖","💘"][Math.floor(Math.random()*5)];
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.fontSize = (18+Math.random()*25)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),7000);
+  },250);
+}
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+let particles = [];
+
+function resize() {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+function launchFireworks() {
+  for(let j=0;j<12;j++) {
+    setTimeout(()=>{
+      const x=Math.random()*canvas.width;
+      const y=Math.random()*canvas.height*.65;
+      for(let i=0;i<65;i++) {
+        const a=Math.random()*Math.PI*2;
+        const speed=1+Math.random()*5;
+        particles.push({
+          x,y,
+          vx:Math.cos(a)*speed,
+          vy:Math.sin(a)*speed,
+          life:80,
+          color:["#ff8fc7","#ffd166","#ffffff","#ff4081"][Math.floor(Math.random()*4)]
+        });
+      }
+    },j*350);
+  }
+  animate();
+}
+
+let running=false;
+function animate() {
+  if(running) return;
+  running=true;
+  function frame() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      p.x+=p.vx;
+      p.y+=p.vy;
+      p.vy+=0.025;
+      p.life--;
+      ctx.globalAlpha=Math.max(0,p.life/80);
+      ctx.fillStyle=p.color;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,3,0,Math.PI*2);
+      ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    particles=particles.filter(p=>p.life>0);
+    if(particles.length) requestAnimationFrame(frame);
+    else running=false;
+  }
+  frame();
+}
+</script>
+</body>
+</html>
